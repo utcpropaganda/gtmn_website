@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      ...["events", "news", "service", "join"].map((page) => ({
+        source: `/${page}.html`,
+        destination: `/${page}`,
+        permanent: true,
+      })),
+    ];
+  },
   experimental: {
     agentFeedback: true,
   },

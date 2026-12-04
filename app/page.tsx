@@ -1,69 +1,46 @@
 import Image from "next/image";
+import SitePage from "./site-page";
+
+export const metadata = { title: "Home" };
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <SitePage path="/" heading="Home">
+      <h3><i>Welcome to Georgia Tech Musicians Network - Connecting music lovers with one another since 1994!</i></h3>
+      <h2 className="about-heading">Who are we?</h2>
+      <div className="boxes">
+        <section className="about-box" aria-label="Meetings and history">
+          <Image src="/images/Windows95/People.ico" alt="" width={32} height={32} unoptimized />
+          <p>
+            We meet every Monday at 7PM by the practice rooms!
+            That&apos;s on the second floor of the Student Center, past Dancing Goats and 91.1 WREK.
+            Come to hear updates for the organization, upcoming local events, and talk with other folks.
+            Members are encouraged to come and non-members are welcome too :)
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <p>GTMN does this and that</p>
+          <p>
+            GTMN established Under the Couch, a live venue that started in 1995, previously locating
+            under the Allen J. Counch Building on West Campus. In the fall of 2010, UTC was moved to
+            the old Wenn Student Center by replacing the Music Listening room. After the 2020
+            demolition of the student center, UTC is displaced, but we still host events for our
+            beloved Yellow Jackets (wikipedia).
+          </p>
+        </section>
+        <section className="discord-box">
+          <Image src="/images/Windows95/Earth%20(4%20colors).ico" alt="" width={32} height={32} unoptimized />
+          <h4>Discord</h4>
+          <p>
+            [Insert Image] Our Discord server is a great way to stay connected.
+            Talk about your favorite artist, find that desperately needed drummer for your band,
+            or get yourself a music teacher (or students!)
+          </p>
+        </section>
+        <section className="instagram-box">
+          <Image src="/images/Windows95/INFO.ico" alt="" width={32} height={32} unoptimized />
+          <h4>Instagram</h4>
+          <p>[Image w link] We post all our events here, so you never miss out!</p>
+        </section>
+      </div>
+    </SitePage>
   );
 }
